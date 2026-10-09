@@ -32,9 +32,13 @@ exec dex --autostart --environment sway
 
 # --- IDLE AND LOCKING (Replaces xss-lock & i3lock) ---
 # Requires 'swayidle' and 'swaylock' to be installed
-exec swayidle -w \
-          timeout 300 'swaylock -f -c 000000' \
-          before-sleep 'swaylock -f -c 000000'
+exec_always swayidle -w \
+    timeout 300 'swaylock -f -c 000000' \
+    before-sleep 'swaylock -f -c 000000'
+
+# Force specific dimming metrics on startup, overriding the config file
+
+
 
 # NetworkManager applet works perfectly on Wayland
 exec nm-applet --indicator
@@ -188,10 +192,13 @@ bindsym $mod+Ctrl+e exec alacritty -e nvim
 #bindsym --locked XF86MonBrightnessUp   exec ~/.local/bin/sw-brightness.sh up
 
 # OR if you mean the literal, raw F4 and F5 function keys:
-bindsym F4 exec ~/.local/bin/sw-brightness.sh down
-bindsym F5 exec ~/.local/bin/sw-brightness.sh up
 
+# Run the software gamma dimming daemon on startup
+exec_always wl-gammarelay-rs
 
+# Bind hardware brightness keys to software gamma control
+bindsym F4 exec busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d -0.05
+bindsym F5 exec busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d 0.05
 
 
 # Replaced i3status signal refreshing with Sway-native bar reloading if needed

@@ -33,7 +33,7 @@ exec dex --autostart --environment sway
 # --- IDLE AND LOCKING (Replaces xss-lock & i3lock) ---
 # Requires 'swayidle' and 'swaylock' to be installed
 exec_always swayidle -w \
-    timeout 300 'swaylock -f -c 000000' \
+    timeout 1000 'swaylock -f -c 000000' \
     before-sleep 'swaylock -f -c 000000'
 
 # Force specific dimming metrics on startup, overriding the config file

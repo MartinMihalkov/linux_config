@@ -1,0 +1,17 @@
+[terminal]
+[terminal.shell]
+program = "/bin/bash"
+args = ["--login"]
+
+[keyboard]
+bindings = [
+  # 1. Change Copy to Ctrl + C
+  { key = "C", mods = "Control", action = "Copy" },
+
+  # 2. Change Paste to Ctrl + V
+  { key = "V", mods = "Control", action = "Paste" },
+
+  # 3. Change Interrupt (SIGINT) to Ctrl + Shift + C (or any other combination)
+  { key = "C", mods = "Control|Shift", chars = "\u0003" }
+]
+

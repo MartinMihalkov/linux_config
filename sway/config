@@ -59,7 +59,8 @@ bindsym $mod+q kill
 # --- PROGRAM LAUNCHER ---
 # Note: dmenu might require a Wayland wrapper (like dmenu-wl). 
 # A highly recommended native Wayland alternative is 'fuzzel' or 'tofi'.
-bindsym $mod+d exec dmenu_run
+# bindsym $mod+d exec dmenu_run
+ bindsym $mod+d exec wmenu-run
 bindsym $mod+Shift+d exec i3-dmenu-desktop
 
 # --- NAVIGATION & FOCUS ---

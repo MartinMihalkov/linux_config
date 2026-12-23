@@ -1,17 +1,52 @@
-[terminal]
-[terminal.shell]
-program = "/bin/bash"
-args = ["--login"]
+[env]
+#TERM = "vt100"
+
+[colors.primary]
+background = "#242424" # Dark gray background
+foreground = "#e0e0e0" # Light gray text
+
+[colors.normal]
+black   = "#1c1c1c"
+red     = "#666666"
+green   = "#7c7c7c"
+yellow  = "#949494"
+blue    = "#aab3b8"
+magenta = "#b8b8b8"
+cyan    = "#cccccc"
+white   = "#e0e0e0"
+
+[colors.bright]
+black   = "#4d4d4d"
+red     = "#7f7f7f"
+green   = "#969696"
+yellow  = "#b0b0b0"
+blue    = "#c6c6c6"
+magenta = "#dcdcdc"
+cyan    = "#eaeaea"
+white   = "#ffffff"
+
+[font]
+size = 11.0
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font"
+style = "Bold Italic"
 
 [keyboard]
 bindings = [
-  # 1. Change Copy to Ctrl + C
   { key = "C", mods = "Control", action = "Copy" },
-
-  # 2. Change Paste to Ctrl + V
   { key = "V", mods = "Control", action = "Paste" },
-
-  # 3. Change Interrupt (SIGINT) to Ctrl + Shift + C (or any other combination)
-  { key = "C", mods = "Control|Shift", chars = "\u0003" }
+  { key = "C", mods = "Control|Shift", chars = "\u0003" },
 ]
-
